@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3b1608">
+<title>ಮೊರಬದ ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ರಥೋತ್ಸವ | ಪೋಸ್ಟರ್ ರಚನೆಕಾರ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@600;700;800&family=Noto+Sans+Kannada:wght@500;700;800;900&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#120a05;
+  --panel:#211209;
+  --panel-border:#855324;
+  --gold:#f7c948;
+  --gold-bright:#ffe38a;
+  --amber:#e07a16;
+  --crimson:#b81d13;
+  --cream:#fff7e6;
+  --ink:#231107;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#2b1508 0%,#120a05 68%);
+  color:var(--cream);
+  font-family:'Noto Sans Kannada','Anek Kannada',system-ui,sans-serif;
+  min-height:100vh;
+}
+.wrap{max-width:1120px;margin:auto;padding:20px 16px 36px}
+header{text-align:center;padding:14px 10px 8px}
+.kicker{
+  display:inline-block;
+  padding:4px 14px;
+  border-radius:999px;
+  background:rgba(247,201,72,.14);
+  border:1px solid rgba(247,201,72,.35);
+  color:var(--gold-bright);
+  font-size:.84rem;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+h1{
+  margin:10px 0 6px;
+  font-size:clamp(1.75rem,4.6vw,2.9rem);
+  font-weight:900;
+  background:linear-gradient(180deg,#fff0b3 0%,#f7c948 52%,#c97c10 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.sub{color:#ebd6b3;margin:0;font-size:.98rem}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(290px,400px) 1fr;
+  gap:24px;
+  align-items:start;
+  margin-top:22px;
+}
+.panel{
+  background:linear-gradient(180deg,#25140a 0%,#190d06 100%);
+  border:1px solid var(--panel-border);
+  border-radius:18px;
+  padding:20px;
+  box-shadow:0 14px 36px rgba(0,0,0,.45);
+}
+.panel h2{margin:0 0 6px;color:var(--gold);font-size:1.25rem}
+.hint{color:#dec7a4;font-size:.86rem;line-height:1.55;margin:6px 0}
+label{display:block;font-weight:700;margin:14px 0 6px;color:var(--gold-bright);font-size:.92rem}
+input[type=text],input[type=file],select{
+  width:100%;
+  padding:11px 12px;
+  border-radius:10px;
+  border:1px solid #966432;
+  background:#fffaf0;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:.95rem;
+}
+input[type=file]{font-size:.86rem;padding:9px}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.range-wrap{margin-top:10px}
+.range-top{display:flex;justify-content:space-between;font-size:.84rem;color:#ebd6b3;margin-bottom:4px}
+input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip-btn{
+  background:#351d0e;
+  color:#ffe6a8;
+  border:1px solid #8c5a27;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:.8rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.chip-btn.active{background:var(--gold);color:#261004;border-color:var(--gold-bright)}
+button.primary{
+  width:100%;
+  margin-top:18px;
+  padding:13px 16px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(180deg,#ffe07d 0%,#f0b92d 100%);
+  color:#2b1104;
+  font-weight:900;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(240,185,45,.28);
+}
+button.primary:hover{filter:brightness(1.05)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;width:min(100%,440px)}
+.actions button.full-span{grid-column:1 / -1}
+button.secondary{
+  padding:11px 12px;
+  border-radius:10px;
+  border:1px solid #a8763e;
+  background:#fff2d6;
+  color:#3c1607;
+  font-weight:800;
+  font-size:.9rem;
+  cursor:pointer;
+  font-family:inherit;
+}
+button.secondary:hover{background:#ffe6b3}
+.preview{display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas{
+  width:min(100%,440px);
+  height:auto;
+  aspect-ratio:4/5;
+  border-radius:10px;
+  box-shadow:0 20px 60px rgba(0,0,0,.75),0 0 0 1px rgba(247,201,72,.25);
+  background:#1c0e06;
+}
+.note{max-width:440px;color:#e7cfa8;font-size:.86rem;line-height:1.5;text-align:center;margin:4px 0 0}
+.privacy{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(247,201,72,.18);
+  color:#cbb38f;
+  font-size:.8rem;
+  line-height:1.5;
+}
+footer{text-align:center;color:#b89f7c;padding:24px 8px 6px;font-size:.82rem}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .panel{order:1}
+  .preview{order:2}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">ಮೊರಬ 583135 • ನೂತನ ಪೋಸ್ಟರ್ ಸ್ಟುಡಿಯೋ</div>
+    <h1>ಮೊರಬದ ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ರಥೋತ್ಸವ</h1>
+    <p class="sub">ನಿಮ್ಮ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ • ನಿಮ್ಮ ರಥೋತ್ಸವ ಪೋಸ್ಟರ್ ರಚಿಸಿ</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>ನಿಮ್ಮ ಪೋಸ್ಟರ್ ರಚಿಸಿ</h2>
+      <p class="hint">ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ. ನಿಗದಿತ ಮೊರಬದ ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ರಥೋತ್ಸವ ವಿನ್ಯಾಸದಲ್ಲಿ ಪೋಸ್ಟರ್ ಸಿದ್ಧವಾಗುತ್ತದೆ.</p>
+
+      <label for="photo">ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ</label>
+      <input id="photo" type="file" accept="image/*">
+
+      <button class="primary" id="make">ನನ್ನ ಪೋಸ್ಟರ್ ರಚಿಸಿ</button>
+
+      <div class="privacy">
+        <strong>ಗೌಪ್ಯತೆ:</strong> ನಿಮ್ಮ ಫೋಟೋ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಯಾಗುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ ಸರ್ವರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.
+      </div>
+    </section>
+
+    <section class="preview">
+      <canvas id="poster" width="1200" height="1500" aria-label="ಮೊರಬ ರಥೋತ್ಸವ ಪೋಸ್ಟರ್ ಪೂರ್ವವೀಕ್ಷಣೆ"></canvas>
+      <div class="actions">
+        <button class="secondary" id="download">PNG ಡೌನ್‌ಲೋಡ್</button>
+        <button class="secondary" id="share">ಹಂಚಿಕೊಳ್ಳಿ</button>
+        <button class="secondary full-span" id="copyCaption">ಕ್ಯಾಪ್ಷನ್ ಕಾಪಿ ಮಾಡಿ</button>
+      </div>
+      <p class="note">ಪೋಸ್ಟರ್‌ನಲ್ಲಿ <strong id="handleNote">@moraba_583135</strong> ಉಲ್ಲೇಖವಿದೆ. Instagram / WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳುವಾಗ ಟ್ಯಾಗ್ ಮಾಡಿ ಮತ್ತು ಫಾಲೋ ಮಾಡಿ.</p>
+    </section>
+  </main>
+
+  <footer>ಮೊರಬ 583135 • ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ರಥೋತ್ಸವ</footer>
+</div>
+
+<script>
+const W = 1200, H = 1500;
+const canvas = document.getElementById('poster');
+const ctx = canvas.getContext('2d');
+
+const photoInput = document.getElementById('photo');
+// Fixed poster details: visitors only upload their photo.
+const zoomSlider = { value: 100 };
+const xSlider = { value: 0 };
+const ySlider = { value: 0 };
+const topTagInput = { value: 'ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ...' };
+const leftSloganInput = { value: 'ಜೈ ಮೊರಬ !' };
+const eventDateInput = { value: '13 - 01 - 2027' };
+const instaHandleInput = { value: '@moraba_583135' };
+const quoteLineInput = { value: 'ಭಕ್ತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ ನಾನೂ ಭಾಗಿಯಾಗಿದ್ದೇನೆ...' };
+const personNameInput = { value: '' };
+
+const festivalBg = new Image();
+const chariotWide = new Image();
+const chariotClose = new Image();
+const deityImg = new Image();
+const posterQr = new Image();
+posterQr.src = 'data:image/png;base64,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';
+
+
+let userPhoto = null;
+let photoMaskMode = 'blend';
+
+function loadImg(el, src) {
+  return new Promise(resolve => {
+    el.onload = () => resolve(true);
+    el.onerror = () => resolve(false);
+    el.src = src;
+  });
+}
+
+function drawCover(c, img, x, y, w, h, offsetX = 0, offsetY = 0, scaleMul = 1) {
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const baseScale = Math.max(w / img.width, h / img.height) * scaleMul;
+  const dw = img.width * baseScale;
+  const dh = img.height * baseScale;
+  const dx = x + (w - dw) / 2 + offsetX;
+  const dy = y + (h - dh) / 2 + offsetY;
+  c.drawImage(img, dx, dy, dw, dh);
+}
+
+// Draws an intricate golden line-art chariot/temple tower illustration matching the reference poster
+function drawGoldenTempleIllustration(c, cx, bottomY, scale = 1, alpha = 0.92) {
+  c.save();
+  c.translate(cx, bottomY);
+  c.scale(scale, scale);
+  c.globalAlpha = alpha;
+
+  const grad = c.createLinearGradient(0, -340, 0, 0);
+  grad.addColorStop(0, '#fff0a8');
+  grad.addColorStop(0.5, '#f2be38');
+  grad.addColorStop(1, '#b87414');
+
+  c.strokeStyle = grad;
+  c.fillStyle = grad;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+
+  // Finial / Kalasha spire
+  c.lineWidth = 2.2;
+  c.beginPath();
+  c.moveTo(0, -338);
+  c.lineTo(0, -315);
+  c.stroke();
+
+  c.beginPath();
+  c.ellipse(0, -310, 6, 4.5, 0, 0, Math.PI * 2);
+  c.stroke();
+
+  c.beginPath();
+  c.ellipse(0, -301, 10, 6, 0, 0, Math.PI * 2);
+  c.stroke();
+
+  // Upper shikhara dome & tiers
+  c.lineWidth = 2.4;
+  c.beginPath();
+  c.moveTo(-24, -272);
+  c.quadraticCurveTo(0, -300, 24, -272);
+  c.closePath();
+  c.stroke();
+
+  const tiers = [
+    { y: -272, w: 54, h: 24 },
+    { y: -248, w: 78, h: 28 },
+    { y: -220, w: 102, h: 34 },
+    { y: -186, w: 126, h: 42 }
+  ];
+
+  for (const t of tiers) {
+    c.lineWidth = 2.2;
+    c.strokeRect(-t.w / 2, t.y, t.w, t.h);
+
+    // Decorative pinnacles / kalashas along each tier
+    const count = Math.max(3, Math.floor(t.w / 22));
+    for (let i = 0; i < count; i++) {
+      const px = -t.w / 2 + (i / (count - 1)) * t.w;
+      c.lineWidth = 1.6;
+      c.beginPath();
+      c.moveTo(px, t.y);
+      c.lineTo(px, t.y - 11);
+      c.stroke();
+      c.beginPath();
+      c.arc(px, t.y - 13, 2.2, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Small arched niches inside tier
+    const niches = Math.max(2, Math.floor(t.w / 34));
+    for (let n = 0; n < niches; n++) {
+      const nx = -t.w / 2 + 14 + (n * (t.w - 28)) / Math.max(1, niches - 1);
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(nx, t.y + t.h * 0.58, 6.5, Math.PI, 0);
+      c.lineTo(nx + 6.5, t.y + t.h - 3);
+      c.lineTo(nx - 6.5, t.y + t.h - 3);
+      c.closePath();
+      c.stroke();
+    }
+  }
+
+  // Main pavilion / ratha body
+  c.lineWidth = 2.6;
+  c.strokeRect(-72, -144, 144, 96);
+
+  // Pillars
+  for (const px of [-54, -20, 20, 54]) {
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.moveTo(px, -144);
+    c.lineTo(px, -48);
+    c.stroke();
+  }
+
+  // Central sanctum arch
+  c.lineWidth = 2.2;
+  c.beginPath();
+  c.arc(0, -108, 22, Math.PI, 0);
+  c.lineTo(22, -48);
+  c.lineTo(-22, -48);
+  c.closePath();
+  c.stroke();
+
+  // Base plinth & carved wheels / steps
+  c.lineWidth = 2.5;
+  c.strokeRect(-92, -48, 184, 24);
+  c.strokeRect(-110, -24, 220, 24);
+
+  for (const wx of [-62, 62]) {
+    c.beginPath();
+    c.arc(wx, -12, 11, 0, Math.PI * 2);
+    c.stroke();
+    c.beginPath();
+    c.arc(wx, -12, 3.5, 0, Math.PI * 2);
+    c.fill();
+  }
+
+  // Side flanking miniature shrines / foliage accents
+  for (const side of [-1, 1]) {
+    const sx = side * 128;
+    c.lineWidth = 1.8;
+    c.strokeRect(sx - 20, -96, 40, 68);
+    c.beginPath();
+    c.moveTo(sx - 24, -96);
+    c.quadraticCurveTo(sx, -124, sx + 24, -96);
+    c.closePath();
+    c.stroke();
+
+    // Organic leaf/tree clusters on outer flanks
+    for (let k = 0; k < 7; k++) {
+      const lx = side * (155 + (k % 3) * 16);
+      const ly = -22 - (k * 14);
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(lx, ly, 12 + (k % 2) * 4, 0, Math.PI * 2);
+      c.stroke();
+    }
+  }
+
+  c.restore();
+}
+
+// Draws silhouettes of devotees with raised hands along the bottom edge
+function drawCrowdSilhouettes(c, startY) {
+  c.save();
+  c.fillStyle = '#090402';
+  c.beginPath();
+  c.moveTo(0, H);
+  c.lineTo(0, startY + 35);
+
+  const step = 22;
+  for (let x = 0; x <= W + step; x += step) {
+    const wave = Math.sin(x * 0.025) * 14 + Math.cos(x * 0.07) * 8;
+    const headY = startY + wave;
+    c.lineTo(x, headY + 24);
+    c.arc(x + 8, headY + 12, 9, 0, Math.PI * 2);
+
+    // Raised arms every few people
+    if (Math.floor(x / step) % 3 === 0) {
+      c.lineTo(x + 4, headY - 26);
+      c.lineTo(x + 11, headY - 26);
+      c.lineTo(x + 13, headY + 4);
+    }
+    if (Math.floor(x / step) % 5 === 1) {
+      c.lineTo(x + 16, headY - 34);
+      c.lineTo(x + 22, headY - 32);
+      c.lineTo(x + 18, headY + 6);
+    }
+  }
+
+  c.lineTo(W, H);
+  c.closePath();
+  c.fill();
+  c.restore();
+}
+
+// Draws a bold 3D golden Kannada title "ಮೊರಬ"
+function drawGolden3DTitle(c, text, x, y, fontSize) {
+  c.save();
+  c.textAlign = 'center';
+  c.textBaseline = 'middle';
+  c.font = `900 ${fontSize}px "Noto Sans Kannada","Anek Kannada",sans-serif`;
+
+  // Deep shadow & 3D extrusion layers
+  const depth = Math.max(8, Math.round(fontSize * 0.075));
+  for (let d = depth; d >= 1; d--) {
+    c.fillStyle = d > depth * 0.5 ? '#5c2b03' : '#9c5408';
+    c.fillText(text, x + d * 0.45, y + d * 0.85);
+  }
+
+  // Dark outline for crisp contrast against festival lights
+  c.lineWidth = Math.max(6, Math.round(fontSize * 0.055));
+  c.strokeStyle = '#3b1802';
+  c.lineJoin = 'round';
+  c.strokeText(text, x, y);
+
+  // Rich metallic gold gradient fill
+  const goldGrad = c.createLinearGradient(0, y - fontSize * 0.55, 0, y + fontSize * 0.55);
+  goldGrad.addColorStop(0, '#fff4b8');
+  goldGrad.addColorStop(0.28, '#ffd447');
+  goldGrad.addColorStop(0.68, '#e39412');
+  goldGrad.addColorStop(1, '#9c5205');
+  c.fillStyle = goldGrad;
+  c.fillText(text, x, y);
+
+  // Subtle top highlight sheen
+  c.strokeStyle = 'rgba(255, 250, 210, 0.55)';
+  c.lineWidth = 2;
+  c.strokeText(text, x, y - 1.5);
+
+  c.restore();
+}
+
+// Draws a red brush-stroke ribbon banner behind the event date
+function drawRedBrushBanner(c, cx, cy, w, h) {
+  c.save();
+  c.translate(cx, cy);
+  c.rotate(-0.025);
+
+  c.shadowColor = 'rgba(0,0,0,0.65)';
+  c.shadowBlur = 16;
+  c.shadowOffsetY = 6;
+
+  const grad = c.createLinearGradient(-w / 2, 0, w / 2, 0);
+  grad.addColorStop(0, 'rgba(155, 14, 9, 0.15)');
+  grad.addColorStop(0.12, '#c91b12');
+  grad.addColorStop(0.5, '#e02419');
+  grad.addColorStop(0.88, '#b8150c');
+  grad.addColorStop(1, 'rgba(155, 14, 9, 0.15)');
+
+  c.fillStyle = grad;
+  c.beginPath();
+  c.moveTo(-w / 2, -h * 0.35);
+  c.quadraticCurveTo(0, -h * 0.58, w / 2, -h * 0.32);
+  c.lineTo(w / 2 - 8, h * 0.38);
+  c.quadraticCurveTo(0, h * 0.56, -w / 2 + 8, h * 0.32);
+  c.closePath();
+  c.fill();
+
+  // Brush-tip streaks
+  c.shadowBlur = 0;
+  c.fillStyle = 'rgba(255, 110, 90, 0.28)';
+  c.fillRect(-w * 0.42, -h * 0.22, w * 0.84, h * 0.14);
+
+  c.restore();
+}
+
+// Draws yellow underline & small accent rays like top-right of the reference poster
+function drawYellowAccentMarks(c, x, y, w) {
+  c.save();
+  c.strokeStyle = '#ffd633';
+  c.lineCap = 'round';
+
+  c.lineWidth = 7;
+  c.beginPath();
+  c.moveTo(x, y);
+  c.quadraticCurveTo(x + w * 0.5, y - 6, x + w, y - 12);
+  c.stroke();
+
+  c.lineWidth = 4;
+  c.beginPath();
+  c.moveTo(x + w * 0.18, y + 11);
+  c.quadraticCurveTo(x + w * 0.55, y + 6, x + w * 0.88, y + 1);
+  c.stroke();
+
+  // Three little radiating ticks on the right
+  const rx = x + w + 18;
+  const ry = y - 18;
+  c.lineWidth = 5;
+  const angles = [-0.45, 0, 0.45];
+  for (const a of angles) {
+    c.beginPath();
+    c.moveTo(rx + Math.cos(a) * 6, ry + Math.sin(a) * 6);
+    c.lineTo(rx + Math.cos(a) * 22, ry + Math.sin(a) * 22);
+    c.stroke();
+  }
+  c.restore();
+}
+
+function drawUserPortrait(c) {
+  if (!userPhoto) return;
+
+  const zoom = Number(zoomSlider.value) / 100;
+  const offX = Number(xSlider.value) * 1.4;
+  const offY = Number(ySlider.value) * 1.4;
+
+  c.save();
+
+  if (photoMaskMode === 'circle') {
+    const cx = 365 + offX * 0.4;
+    const cy = 960 + offY * 0.4;
+    const r = 240 * Math.min(1.25, Math.max(0.75, zoom));
+
+    c.save();
+    c.shadowColor = 'rgba(255, 195, 65, 0.55)';
+    c.shadowBlur = 28;
+    c.beginPath();
+    c.arc(cx, cy, r + 8, 0, Math.PI * 2);
+    c.fillStyle = '#f7c948';
+    c.fill();
+    c.restore();
+
+    c.beginPath();
+    c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.clip();
+    drawCover(c, userPhoto, cx - r, cy - r, r * 2, r * 2, offX, offY, zoom);
+  } else if (photoMaskMode === 'arch') {
+    const x = 110 + offX * 0.35;
+    const y = 630 + offY * 0.35;
+    const w = 520;
+    const h = 760;
+    const rad = w / 2;
+
+    c.beginPath();
+    c.moveTo(x, y + h);
+    c.lineTo(x, y + rad);
+    c.arc(x + rad, y + rad, rad, Math.PI, 0, false);
+    c.lineTo(x + w, y + h);
+    c.closePath();
+    c.clip();
+    drawCover(c, userPhoto, x, y, w, h, offX, offY, zoom);
+  } else {
+    // 'blend' mode: large foreground portrait on the lower-left with soft vignette edges
+    const px = 20;
+    const py = 540;
+    const pw = 660;
+    const ph = 910;
+
+    // Soft feathered clip region
+    c.beginPath();
+    c.roundRect(px, py, pw, ph, [120, 120, 10, 10]);
+    c.clip();
+
+    drawCover(c, userPhoto, px, py, pw, ph, offX, offY, zoom);
+
+    // Warm golden rim / edge blend so portrait melts naturally into the festival poster
+    const edgeGrad = c.createRadialGradient(
+      px + pw * 0.5 + offX * 0.3,
+      py + ph * 0.42 + offY * 0.3,
+      pw * 0.22,
+      px + pw * 0.5,
+      py + ph * 0.5,
+      pw * 0.62
+    );
+    edgeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    edgeGrad.addColorStop(0.75, 'rgba(24,10,3,0.18)');
+    edgeGrad.addColorStop(1, 'rgba(18,8,2,0.88)');
+    c.fillStyle = edgeGrad;
+    c.fillRect(px, py, pw, ph);
+
+    // Bottom fade into lower ground
+    const botFade = c.createLinearGradient(0, py + ph * 0.72, 0, py + ph);
+    botFade.addColorStop(0, 'rgba(18,8,2,0)');
+    botFade.addColorStop(1, 'rgba(18,8,2,0.95)');
+    c.fillStyle = botFade;
+    c.fillRect(px, py + ph * 0.72, pw, ph * 0.28);
+  }
+
+  c.restore();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Base festival background (from project assets with fallback rich gradient)
+  if (festivalBg.complete && festivalBg.naturalWidth) {
+    drawCover(ctx, festivalBg, 0, 0, W, H, 0, -40, 1.05);
+  } else if (chariotClose.complete && chariotClose.naturalWidth) {
+    drawCover(ctx, chariotClose, 0, 0, W, H, 0, 0, 1.05);
+  } else {
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, '#0f3854');
+    bgGrad.addColorStop(0.55, '#5a2b0d');
+    bgGrad.addColorStop(1, '#1a0b04');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // 2. Atmospheric color grading (deep teal-blue upper sky + warm golden-amber lower festival glow)
+  const skyTint = ctx.createLinearGradient(0, 0, 0, H * 0.58);
+  skyTint.addColorStop(0, 'rgba(12, 46, 74, 0.52)');
+  skyTint.addColorStop(0.65, 'rgba(24, 58, 78, 0.22)');
+  skyTint.addColorStop(1, 'rgba(24, 12, 4, 0.05)');
+  ctx.fillStyle = skyTint;
+  ctx.fillRect(0, 0, W, H);
+
+  const warmGlow = ctx.createRadialGradient(W * 0.55, H * 0.78, 60, W * 0.5, H * 0.8, 760);
+  warmGlow.addColorStop(0, 'rgba(245, 145, 25, 0.34)');
+  warmGlow.addColorStop(0.55, 'rgba(180, 75, 10, 0.22)');
+  warmGlow.addColorStop(1, 'rgba(14, 6, 2, 0.78)');
+  ctx.fillStyle = warmGlow;
+  ctx.fillRect(0, 0, W, H);
+
+  // 3. Large faint background Kannada word "ಮೊರಬ" across upper-left like the uploaded poster
+  ctx.save();
+  ctx.font = '900 285px "Noto Sans Kannada","Anek Kannada",sans-serif';
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = 'rgba(232, 246, 255, 0.34)';
+  ctx.shadowColor = 'rgba(200, 235, 255, 0.25)';
+  ctx.shadowBlur = 24;
+  ctx.fillText('ಮೊರಬ', 26, 110);
+  ctx.restore();
+
+  // 4. Top-right handwritten-style Kannada phrase + yellow underline
+  const topTag = topTagInput.value.trim() || 'ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ...';
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'italic 800 54px "Tiro Kannada","Noto Sans Kannada",sans-serif';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+  ctx.shadowBlur = 12;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(topTag, W - 78, 138);
+  ctx.restore();
+  drawYellowAccentMarks(ctx, W - 445, 182, 365);
+
+  // 5. User portrait on the left/lower-left
+  drawUserPortrait(ctx);
+
+  // If no user photo yet, show subtle placeholder prompt inside left zone so layout is clear
+  if (!userPhoto) {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 214, 102, 0.55)';
+    ctx.setLineDash([12, 10]);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(95, 720, 440, 520, 32);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255, 244, 214, 0.88)';
+    ctx.textAlign = 'center';
+    ctx.font = '800 34px "Noto Sans Kannada",sans-serif';
+    ctx.fillText('ನಿಮ್ಮ ಫೋಟೋ ಸೇರಿಸಿ', 315, 965);
+    ctx.font = '600 24px "Noto Sans Kannada",sans-serif';
+    ctx.fillStyle = 'rgba(255, 216, 128, 0.85)';
+    ctx.fillText('ಎಡಭಾಗದ ಪ್ಯಾನಲ್‌ನಿಂದ ಆಯ್ಕೆಮಾಡಿ', 315, 1010);
+    ctx.restore();
+  }
+
+  // 6. Lower-left bold slogan (e.g. "ಜೈ ಮೊರಬ !") + underline stroke
+  const leftSlogan = leftSloganInput.value.trim() || 'ಜೈ ಮೊರಬ !';
+  ctx.save();
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.font = 'italic 900 62px "Tiro Kannada","Noto Sans Kannada",sans-serif';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(leftSlogan, 64, 1345);
+
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(68, 1390);
+  ctx.quadraticCurveTo(220, 1378, 375, 1362);
+  ctx.stroke();
+  ctx.restore();
+
+  // 7. Right-side golden chariot/temple line-art illustration
+  drawGoldenTempleIllustration(ctx, 885, 745, 1.05, 0.92);
+
+  // 8. Right-side 3D golden title "ಮೊರಬ" & white subtitle "ಮಹಾ ರಥೋತ್ಸವ"
+  drawGolden3DTitle(ctx, 'ಮೊರಬದ', 885, 815, 132);
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '800 43px "Noto Sans Kannada","Anek Kannada",sans-serif';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText('ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ', 885, 910);
+  ctx.font = '900 48px "Noto Sans Kannada","Anek Kannada",sans-serif';
+  ctx.fillText('ರಥೋತ್ಸವ', 885, 970);
+  ctx.restore();
+
+  // 9. Red brush banner with white event date "13 - 01 - 2027"
+  const eventDate = eventDateInput.value.trim() || '13 - 01 - 2027';
+  drawRedBrushBanner(ctx, 885, 1060, 430, 82);
+
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '900 44px system-ui,-apple-system,sans-serif';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.7)';
+  ctx.shadowBlur = 8;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(eventDate, 885, 1061);
+  ctx.restore();
+
+  // 10. Devotional quote below date + small heart outline
+  const quoteLine = quoteLineInput.value.trim() || 'ಭಕ್ತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ ನಾನೂ ಭಾಗಿಯಾಗಿದ್ದೇನೆ...';
+  ctx.save();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.font = '700 31px "Noto Sans Kannada","Anek Kannada",sans-serif';
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+  ctx.shadowBlur = 10;
+  ctx.fillStyle = '#fff8eb';
+  ctx.fillText(quoteLine, 885, 1142);
+
+  // Small heart accent below quote
+  const hx = 975, hy = 1198;
+  ctx.strokeStyle = '#ffbe44';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.moveTo(hx, hy + 8);
+  ctx.bezierCurveTo(hx - 16, hy - 6, hx - 22, hy - 22, hx - 8, hy - 24);
+  ctx.bezierCurveTo(hx - 2, hy - 25, hx, hy - 18, hx, hy - 16);
+  ctx.bezierCurveTo(hx, hy - 18, hx + 2, hy - 25, hx + 8, hy - 24);
+  ctx.bezierCurveTo(hx + 22, hy - 22, hx + 16, hy - 6, hx, hy + 8);
+  ctx.stroke();
+  ctx.restore();
+
+  // Optional personalized name badge if entered
+  const pName = personNameInput.value.trim();
+  if (pName) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(24, 10, 3, 0.82)';
+    ctx.strokeStyle = '#f7c948';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.roundRect(680, 1245, 420, 62, 16);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#ffe38a';
+    ctx.font = '800 30px "Noto Sans Kannada",sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(pName, 890, 1276);
+    ctx.restore();
+  }
+
+  // 11. Bottom-right golden temple silhouette + bottom crowd silhouettes + Instagram handle
+  drawGoldenTempleIllustration(ctx, 975, 1465, 0.68, 0.85);
+  drawCrowdSilhouettes(ctx, 1422);
+
+  // Original scannable QR code for visitors to open the poster-making website.
+  if (posterQr.complete && posterQr.naturalWidth) {
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#f7c948';
+    ctx.lineWidth = 7;
+    ctx.fillRect(895, 1190, 205, 205);
+    ctx.strokeRect(895, 1190, 205, 205);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(posterQr, 907, 1202, 181, 181);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 22px system-ui,-apple-system,sans-serif';
+    ctx.fillStyle = '#fff0b3';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+    ctx.shadowBlur = 6;
+    ctx.fillText('MAKE YOUR OWN', 997, 1410);
+    ctx.fillText('POSTER', 997, 1435);
+    ctx.restore();
+  }
+
+  const handle = instaHandleInput.value.trim() || '@moraba_583135';
+  document.getElementById('handleNote').textContent = handle;
+
+  ctx.save();
+  ctx.textAlign = 'right';
+  ctx.textBaseline = 'bottom';
+  ctx.font = '800 28px system-ui,-apple-system,sans-serif';
+  ctx.fillStyle = 'rgba(255, 235, 175, 0.92)';
+  ctx.shadowColor = 'rgba(0,0,0,0.9)';
+  ctx.shadowBlur = 8;
+  ctx.fillText(handle, W - 36, H - 14);
+  ctx.restore();
+}
+
+// UI bindings
+photoInput.addEventListener('change', () => {
+  const f = photoInput.files && photoInput.files[0];
+  if (!f) return;
+  if (!f.type.startsWith('image/')) {
+    alert('ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಚಿತ್ರ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.');
+    return;
+  }
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    userPhoto = img;
+    draw();
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
+});
+
+document.getElementById('make').addEventListener('click', () => {
+  draw();
+  document.getElementById('download').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('download').addEventListener('click', () => {
+  draw();
+  canvas.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Morabada-Sri-Veerabhadreshwara-Swamy-Rathotsava-Poster.png';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }, 'image/png');
+});
+
+document.getElementById('share').addEventListener('click', async () => {
+  draw();
+  const handle = instaHandleInput.value.trim() || '@moraba_583135';
+  const dt = eventDateInput.value.trim() || '13-01-2027';
+  canvas.toBlob(async blob => {
+    if (!blob) return;
+    const file = new File([blob], 'Morabada-Sri-Veerabhadreshwara-Swamy-Rathotsava-Poster.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: 'ಮೊರಬದ ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ರಥೋತ್ಸವ',
+          text: `ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ! ಮೊರಬ ಮಹಾ ರಥೋತ್ಸವ • ${dt}\nInstagram: ${handle}`
+        });
+      } catch (e) {}
+    } else {
+      alert('ಮೊದಲು PNG ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ನಂತರ Instagram ಅಥವಾ WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.');
+    }
+  }, 'image/png');
+});
+
+document.getElementById('copyCaption').addEventListener('click', async () => {
+  const handle = instaHandleInput.value.trim() || '@moraba_583135';
+  const dt = eventDateInput.value.trim() || '13-01-2027';
+  const caption = `ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ! ❤️\nಮೊರಬ ಮಹಾ ರಥೋತ್ಸವ – 2027\n📅 ${dt}\nFollow & tag ${handle}\n#ಮೊರಬ #MorabaRathotsava #Moraba583135`;
+  try {
+    await navigator.clipboard.writeText(caption);
+    alert('ಕ್ಯಾಪ್ಷನ್ ಕಾಪಿ ಆಯಿತು!');
+  } catch (e) {
+    alert(caption);
+  }
+});
+
+Promise.all([
+  loadImg(festivalBg, 'assets/moraba-real-festival-photo.jpg'),
+  loadImg(chariotWide, 'assets/chariot-wide.jpg'),
+  loadImg(chariotClose, 'assets/chariot-close.jpg'),
+  loadImg(deityImg, 'assets/deity.jpg')
+]).then(draw);
+
+draw();
+</script>
+</body>
+</html>
