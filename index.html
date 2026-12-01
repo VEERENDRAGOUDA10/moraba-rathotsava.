@@ -1,42 +1,643 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="kn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ಅದು ಮೊರಬ | ರಥೋತ್ಸವ 2027</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap');
-:root{--gold:#f6d27b;--red:#751b18;--ink:#24120e}*{box-sizing:border-box}body{margin:0;background:#170f0c;color:#fff;font-family:'Noto Sans Kannada',system-ui,sans-serif}.wrap{max-width:1000px;margin:auto;padding:22px}.head{text-align:center;margin:4px 0 20px}.head h1{font-size:clamp(24px,4vw,38px);margin:0;color:var(--gold)}.head p{color:#e7d5bd;margin:8px 0}.app{display:grid;grid-template-columns:minmax(260px,350px) 1fr;gap:24px;align-items:start}.panel{background:#281914;border:1px solid #68452b;border-radius:18px;padding:18px}.panel label{display:block;font-size:14px;color:#f5dfbb;margin:12px 0 6px}.panel input{width:100%;padding:12px;border-radius:10px;border:1px solid #876345;background:#120d0a;color:white;font:inherit}.panel input[type=file]{padding:8px}.hint{font-size:12px;color:#c8b6a2;line-height:1.6}.btn{border:0;border-radius:999px;padding:13px 18px;font:700 15px inherit;cursor:pointer;width:100%;margin-top:12px}.primary{background:linear-gradient(90deg,#f4d17c,#d99a3d);color:#35170d}.secondary{background:#4b2a20;color:#fff;border:1px solid #9b7046}.preview{background:#241711;border-radius:18px;padding:14px;border:1px solid #68452b;text-align:center}.preview canvas{width:min(100%,540px);height:auto;border-radius:8px;box-shadow:0 12px 38px #0009}.preview .hint{margin:10px 0 0}@media(max-width:760px){.app{grid-template-columns:1fr}.wrap{padding:14px}.preview{order:-1}}
-</style></head><body><main class="wrap"><header class="head"><h1>ಅದು ಮೊರಬ ❤️</h1><p>ನಿಮ್ಮ ಫೋಟೋ ಸೇರಿಸಿ • ನಿಮ್ಮ ರಥೋತ್ಸವ ಸ್ವಾಗತ ಪೋಸ್ಟರ್ ರಚಿಸಿ</p></header>
-<section class="app"><div class="panel">
-<label for="photo">ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ</label><input id="photo" type="file" accept="image/*">
-<label for="person">ನಿಮ್ಮ ಹೆಸರು (ಐಚ್ಛಿಕ)</label><input id="person" maxlength="28" placeholder="ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ">
-<label for="message">ಸ್ವಾಗತ ಸಂದೇಶ</label><input id="message" maxlength="48" value="ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ… ನೀವು ಬರುತ್ತೀರಾ?">
-<p class="hint">ಸ್ಪಷ್ಟವಾದ ಮುಖದ ಫೋಟೋ ಬಳಸಿ. ಫೋಟೋ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಯಾಗುತ್ತದೆ; ಸರ್ವರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.</p>
-<button class="btn primary" id="download">ಪೋಸ್ಟರ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</button><button class="btn secondary" id="share">ಶೇರ್ ಮಾಡಿ</button>
-<p class="hint">Instagram Story / WhatsApp Status ಗೆ ಹೊಂದುವ 1080 × 1350 ಪೋಸ್ಟರ್.</p>
-</div><div class="preview"><canvas id="poster" width="1080" height="1350"></canvas><p class="hint">ನಿಮ್ಮ ಫೋಟೋ ಮತ್ತು ಹೆಸರು ಬದಲಿಸಿದಂತೆ ಪೋಸ್ಟರ್ ತಕ್ಷಣ ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತದೆ.</p></div></section></main>
-<script>
-const canvas=document.getElementById('poster'),ctx=canvas.getContext('2d');let userPhoto=null;const chariot=new Image(),deities=new Image();chariot.src='assets/moraba-chariot.jpg';deities.src='assets/moraba-deities.jpg';
-const photoInput=document.getElementById('photo'),nameInput=document.getElementById('person'),messageInput=document.getElementById('message');
-function cover(img,x,y,w,h){const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h)}
-function roundRect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
-function text(t,x,y,size,color,weight='700',align='center'){ctx.font=`${weight} ${size}px 'Noto Sans Kannada', sans-serif`;ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(t,x,y)}
-function render(){const W=1080,H=1350;ctx.clearRect(0,0,W,H);
-// warm dark background and real local chariot photo
-ctx.fillStyle='#28130e';ctx.fillRect(0,0,W,H);
-if(chariot.complete&&chariot.naturalWidth){cover(chariot,0,560,W,790);ctx.fillStyle='rgba(25,9,5,.55)';ctx.fillRect(0,560,W,790)}
-const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'#24100d');grad.addColorStop(.55,'rgba(45,15,10,.88)');grad.addColorStop(1,'rgba(20,8,5,.45)');ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-// border
-ctx.strokeStyle='#e6bd68';ctx.lineWidth=7;ctx.strokeRect(24,24,W-48,H-48);ctx.strokeStyle='#9c5d2d';ctx.lineWidth=2;ctx.strokeRect(42,42,W-84,H-84);
-text('ಅದು ಮೊರಬ',W/2,105,54,'#f8df9b');text('ಮೋರಬದ ಮಹಾ ರಥೋತ್ಸವ',W/2,190,65,'#ffd36e');text('ನಮ್ಮೂರಿನ ಸಂಸ್ಕೃತಿ • ಸಂಪ್ರದಾಯ • ಸಂಭ್ರಮ',W/2,248,30,'#fff1d5','500');
-// photo frame
-const cx=540,cy=515,r=178;ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#f5d17a';ctx.fill();ctx.lineWidth=14;ctx.strokeStyle='#f5d17a';ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,r-12,0,Math.PI*2);ctx.clip();if(userPhoto){cover(userPhoto,cx-r+12,cy-r+12,(r-12)*2,(r-12)*2)}else{ctx.fillStyle='#5a3022';ctx.fillRect(cx-r,cy-r,r*2,r*2);text('ನಿಮ್ಮ ಫೋಟೋ',cx,cy+14,34,'#f9e5bd','600')}ctx.restore();
-const nm=nameInput.value.trim();if(nm)text(nm,W/2,755,46,'#fff0d0');text(messageInput.value.trim()||'ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ…',W/2,nm?820:790,36,'#ffe0a0','600');
-// deity image strip
-if(deities.complete&&deities.naturalWidth){ctx.save();roundRect(90,865,900,205,24);ctx.clip();cover(deities,90,865,900,205);ctx.restore();ctx.strokeStyle='#e8c16f';ctx.lineWidth=5;roundRect(90,865,900,205,24);ctx.stroke()}
-text('13 • 01 • 2027',W/2,1160,66,'#ffdc83');text('ಎಲ್ಲರಿಗೂ ಆದರದ ಸ್ವಾಗತ',W/2,1230,42,'#fff4dd');text('ನಮ್ಮೂರಿನ ಹಬ್ಬಕ್ಕೆ ನೀವೂ ಬನ್ನಿ! ❤️',W/2,1290,30,'#ffd36e','600');
-}
-photoInput.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('ದಯವಿಟ್ಟು ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.');const u=URL.createObjectURL(f);const im=new Image();im.onload=()=>{userPhoto=im;render();URL.revokeObjectURL(u)};im.src=u});nameInput.addEventListener('input',render);messageInput.addEventListener('input',render);chariot.onload=render;deities.onload=render;
-document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='Moraba-Rathotsava-2027.png';a.href=canvas.toDataURL('image/png');a.click()};
-document.getElementById('share').onclick=async()=>{canvas.toBlob(async blob=>{const file=new File([blob],'Moraba-Rathotsava-2027.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'ಅದು ಮೊರಬ – ರಥೋತ್ಸವ 2027',text:'ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ… ನೀವು ಬರುತ್ತೀರಾ?'})}catch(e){}}else{document.getElementById('download').click();alert('ಪೋಸ್ಟರ್ ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತದೆ. ನಂತರ Instagram ಅಥವಾ WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ.')}},'image/png')};render();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e0b05" />
+  <title>ಮೊರಬ ಮಹಾ ರಥೋತ್ಸವ – 2027 | ಪೋಸ್ಟರ್ ರಚನೆಕಾರ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       MOBILE-FIRST FESTIVAL THEME (Deep Maroon, Gold, Saffron & Rich Black)
+       ===================================================================== */
+    :root {
+      --bg-deep: #120704;
+      --bg-card: #220d07;
+      --gold: #f5c84c;
+      --gold-light: #ffe699;
+      --saffron: #ff7b1c;
+      --crimson: #c91b12;
+      --text-main: #fff8ea;
+      --text-muted: #e2c8a3;
+      --border: rgba(245, 200, 76, 0.34);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 123, 28, 0.16), transparent 48%),
+        linear-gradient(180deg, #270c06 0%, #140804 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .kn {
+      font-family: 'Noto Sans Kannada', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 6px 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(245, 200, 76, 0.14);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 8px 0 4px;
+      font-size: clamp(1.55rem, 4.8vw, 2.5rem);
+      font-weight: 900;
+      line-height: 1.22;
+      background: linear-gradient(180deg, #fff2bf 0%, var(--gold) 55%, #c77d12 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .upload-box {
+      display: block;
+      border: 2px dashed rgba(245, 200, 76, 0.6);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      background: rgba(14, 5, 3, 0.7);
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .upload-box:hover,
+    .upload-box.dragover {
+      background: rgba(255, 123, 28, 0.14);
+      border-color: var(--gold-light);
+    }
+
+    .upload-box strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.98rem;
+    }
+
+    .upload-box span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 4px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    label.field {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 12px 0 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 200, 76, 0.35);
+      background: rgba(13, 5, 3, 0.92);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn-generate {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1rem;
+      color: #230a03;
+      background: linear-gradient(180deg, #ffe599 0%, var(--gold) 55%, #d68a14 100%);
+      box-shadow: 0 8px 24px rgba(245, 200, 76, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-generate:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .status-line {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      min-height: 18px;
+    }
+
+    .status-line.warn {
+      color: #ff9c7a;
+    }
+
+    .preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .canvas-frame {
+      width: 100%;
+      max-width: 440px;
+      background: #090302;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+    }
+
+    canvas#posterCanvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .actions {
+      width: 100%;
+      max-width: 440px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-action {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(54, 18, 8, 0.92);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-action:hover {
+      border-color: var(--gold);
+      background: rgba(84, 28, 12, 0.96);
+    }
+
+    .btn-download {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, #ffe599 0%, var(--gold) 60%, #cf8412 100%);
+      color: #220903;
+      font-weight: 900;
+      font-size: 0.94rem;
+      border: 0;
+    }
+
+    .share-tip {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255, 123, 28, 0.12);
+      border: 1px solid rgba(255, 123, 28, 0.35);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .share-tip strong {
+      color: var(--gold-light);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--gold);
+    }
+
+    @media (max-width: 820px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+      .actions {
+        grid-template-columns: 1fr;
+      }
+      .btn-download {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill kn">ಮೊರಬ • ಮಹಾ ರಥೋತ್ಸವ – 2027 • 13 - 01 - 2027</div>
+      <h1 class="kn">ಮೊರಬ ಮಹಾ ರಥೋತ್ಸವ ಪೋಸ್ಟರ್</h1>
+      <p class="subtitle">ನಿಮ್ಮ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು <strong>Generate</strong> ಒತ್ತಿ — ಪೋಸ್ಟರ್ ಸಿದ್ಧ!</p>
+    </header>
+
+    <main class="studio-grid">
+      <!-- LEFT: MINIMAL PHOTO UPLOAD + GENERATE ONLY (LOCKED POSTER TEXTS) -->
+      <section class="card" aria-label="Upload Photo and Generate">
+        <label for="photoInput" class="upload-box" id="uploadBox">
+          <strong class="kn">📷 ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ (Upload Photo)</strong>
+          <span>Tap to choose from phone gallery or drag &amp; drop</span>
+        </label>
+        <input type="file" id="photoInput" accept="image/*" />
+
+        <button type="button" class="btn-generate" id="generateBtn">
+          <span>Generate Poster • ಪೋಸ್ಟರ್ ರಚಿಸಿ</span>
+        </button>
+
+        <div class="status-line" id="statusLine">
+          Root images loaded automatically. Upload your photo and click Generate.
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE 4:5 POSTER PREVIEW + DOWNLOAD & SHARE -->
+      <section class="preview-col" aria-label="Poster Preview and Sharing">
+        <div class="canvas-frame">
+          <canvas id="posterCanvas" width="1200" height="1500" aria-label="Moraba Rathotsava 2027 Poster"></canvas>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-action btn-download" id="downloadBtn">
+            <span>⬇ Download PNG</span>
+          </button>
+          <button type="button" class="btn-action" id="shareBtn">
+            <span>Share (Mobile)</span>
+          </button>
+          <a class="btn-action" id="whatsappBtn" href="https://wa.me/?text=%E0%B2%AE%E0%B3%8A%E0%B2%B0%E0%B2%AC%20%E0%B2%AE%E0%B2%B9%E0%B2%BE%20%E0%B2%B0%E0%B2%A5%E0%B3%8B%E0%B2%A4%E0%B3%8D%E0%B2%B8%E0%B2%B5%20-%202027%20(13-01-2027)%20%7C%20%40moraba_583135" target="_blank" rel="noopener noreferrer">
+            <span>WhatsApp</span>
+          </a>
+          <button type="button" class="btn-action" id="copyCaptionBtn">
+            <span>Copy Caption</span>
+          </button>
+          <a class="btn-action" href="https://www.instagram.com/moraba_583135/" target="_blank" rel="noopener noreferrer">
+            <span>Instagram @moraba_583135</span>
+          </a>
+        </div>
+
+        <div class="share-tip" id="shareTip">
+          <strong>Instagram / WhatsApp:</strong> Tap <em>Download PNG</em>, then upload the saved image to Instagram Story/Feed or WhatsApp Status and tag <strong>@moraba_583135</strong>.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="kn">ಮೊರಬ ಮಹಾ ರಥೋತ್ಸವ – 2027 • 13 - 01 - 2027 • <a href="https://www.instagram.com/moraba_583135/" target="_blank" rel="noopener noreferrer">@moraba_583135</a></div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+         1200x1500 (4:5) CANVAS REFERENCE POSTER COMPOSITOR
+         Uses root-level repo assets:
+           - moraba-real-festival-photo.jpg
+           - chariot-close.jpg
+           - chariot-wide.jpg
+           - deity.jpg
+         ------------------------------------------------------------------- */
+      const W = 1200;
+      const H = 1500;
+      const INSTA_HANDLE = "@moraba_583135";
+
+      const canvas = document.getElementById("posterCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const photoInput = document.getElementById("photoInput");
+      const uploadBox = document.getElementById("uploadBox");
+      const LOCKED_TOP_PHRASE = "ನಾನೂ ಬರುತ್ತಿದ್ದೇನೆ...";
+      const LOCKED_SLOGAN = "ಜೈ ಮೊರಬ !";
+      const LOCKED_DATE = "13 - 01 - 2027";
+      const LOCKED_QUOTE_LINE_1 = "ಭಕ್ತಿಯ ಸಂಭ್ರಮದಲ್ಲಿ";
+      const LOCKED_QUOTE_LINE_2 = "ನಾನೂ ಭಾಗಿಯಾಗಿದ್ದೇನೆ...";
+      const generateBtn = document.getElementById("generateBtn");
+      const statusLine = document.getElementById("statusLine");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const shareBtn = document.getElementById("shareBtn");
+      const whatsappBtn = document.getElementById("whatsappBtn");
+      const copyCaptionBtn = document.getElementById("copyCaptionBtn");
+      const shareTip = document.getElementById("shareTip");
+
+      const assets = {
+        festivalBg: new Image(),
+        chariotClose: new Image(),
+        chariotWide: new Image(),
+        deity: new Image()
+      };
+
+      let userPhoto = null;
+      let cutoutCanvas = null;
+      let isProcessingCutout = false;
+      let activeBgKey = "festivalBg";
+
+      // Extracts a transparent-edge cutout locally in the browser using border-sampled color keying + edge feathering
+      function buildLocalCutoutCanvas(sourceImg) {
+        try {
+          const maxDim = 900;
+          const iw = sourceImg.naturalWidth || sourceImg.width;
+          const ih = sourceImg.naturalHeight || sourceImg.height;
+          if (!iw || !ih) return null;
+
+          const scale = Math.min(1, maxDim / Math.max(iw, ih));
+          const cw = Math.max(1, Math.round(iw * scale));
+          const ch = Math.max(1, Math.round(ih * scale));
+
+          const off = document.createElement("canvas");
+          off.width = cw;
+          off.height = ch;
+          const octx = off.getContext("2d", { willReadFrequently: true });
+          octx.drawImage(sourceImg, 0, 0, cw, ch);
+
+          const imgData = octx.getImageData(0, 0, cw, ch);
+          const data = imgData.data;
+
+          // Sample background color along outer border pixels
+          const samples = [];
+          const stepX = Math.max(1, Math.floor(cw / 24));
+          const stepY = Math.max(1, Math.floor(ch / 24));
+
+          for (let x = 0; x < cw; x += stepX) {
+            samples.push([data[x * 4], data[x * 4 + 1], data[x * 4 + 2]]);
+            const bIdx = ((ch - 1) * cw + x) * 4;
+            samples.push([data[bIdx], data[bIdx + 1], data[bIdx + 2]]);
+          }
+          for (let y = 0; y < ch; y += stepY) {
+            const lIdx = (y * cw) * 4;
+            const rIdx = (y * cw + (cw - 1)) * 4;
+            samples.push([data[lIdx], data[lIdx + 1], data[lIdx + 2]]);
+            samples.push([data[rIdx], data[rIdx + 1], data[rIdx + 2]]);
+          }
+
+          let bgR = 0, bgG = 0, bgB = 0;
+          for (const s of samples) {
+            bgR += s[0];
+            bgG += s[1];
+            bgB += s[2];
+          }
+          bgR /= samples.length;
+          bgG /= samples.length;
+          bgB /= samples.length;
+
+          // Flood-fill from border through pixels similar to sampled background color
+          const visited = new Uint8Array(cw * ch);
+          const bgMask = new Uint8Array(cw * ch);
+          const queue = new Int32Array(cw * ch);
+          let head = 0, tail = 0;
+          const threshold = 48;
+
+          function colorDist(idx) {
+            const dr = data[idx] - bgR;
+            const dg = data[idx + 1] - bgG;
+            const db = data[idx + 2] - bgB;
+            return Math.sqrt(dr * dr + dg * dg + db * db);
+          }
+
+          function tryEnqueue(px, py) {
+            if (px < 0 || py < 0 || px >= cw || py >= ch) return;
+            const pos = py * cw + px;
+            if (visited[pos]) return;
+            visited[pos] = 1;
+            if (colorDist(pos * 4) <= threshold) {
+              bgMask[pos] = 1;
+              queue[tail++] = pos;
+            }
+          }
+
+          for (let x = 0; x < cw; x++) {
+            tryEnqueue(x, 0);
+            tryEnqueue(x, ch - 1);
+          }
+          for (let y = 0; y < ch; y++) {
+            tryEnqueue(0, y);
+            tryEnqueue(cw - 1, y);
+          }
+
+          while (head < tail) {
+            const cur = queue[head++];
+            const cx = cur % cw;
+            const cy = (cur - cx) / cw;
+            tryEnqueue(cx + 1, cy);
+            tryEnqueue(cx - 1, cy);
+            tryEnqueue(cx, cy + 1);
+            tryEnqueue(cx, cy - 1);
+          }
+
+          // Apply alpha mask with soft edge feathering
+          for (let y = 0; y < ch; y++) {
+            for (let x = 0; x < cw; x++) {
+              const pos = y * cw + x;
+              const pIdx = pos * 4;
+              if (bgMask[pos]) {
+                data[pIdx + 3] = 0;
+              } else {
+                // Soften alpha near flood-filled background boundary
+                let nearBg = 0;
+                for (let dy = -2; dy <= 2; dy++) {
+                  for (let dx = -2; dx <= 2; dx++) {
+                    const nx = x + dx;
+                    const ny = y + dy;
+                    if (nx >= 0 && ny >= 0 && nx < cw && ny < ch) {
+                      if (bgMask[ny * cw + nx]) nearBg++;
+                    }
+                  }
+                }
+                if (nearBg > 0) {
+                  const soften = Math.max(0.25, 1 - nearBg * 0.08);
+                  data[pIdx + 3] = Math.round(data[pIdx + 3] * soften);
+                }
+              }
+            }
+          }
+
+          octx.putImageData(imgData, 0, 0);
+          return off;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function prepareCutoutForPhoto(img) {
+        isProcessingCutout = true;
+        statusLine.classList.remove("warn");
+        statusLine.textContent = "Processing photo cutout & edge blend...";
+        await new Promise((r) => setTimeout(r, 20));
+        cutoutCanvas = buildLocalCutoutCanvas(img);
+        isProcessingCutout = false;
+        statusLine.textContent = cutoutCanvas
+          ? "Cutout ready! Click Generate Poster or inspect live preview."
+          : "Using feathered portrait blend fallback. Click Generate Poster.";
+        renderPoster();
+      }
+
+      function drawCover(c, img, x, y, w, h, offsetY = 0) {
+        if (!img || !img.complete || !img.naturalWidth) return false;
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        const dx = x + (w - dw) / 2;
+        const dy = y + (h - dh) / 2 + offsetY;
+        c.drawImage(img, dx, dy, dw, dh);
+        return true;
+      }
+
+      // Golden shrine / chariot line-art matching reference poster
+      function drawGoldenShrineArt(c, cx, bottomY, scale = 1, alpha = 0.92) {
+        c.save();
+        c.translate(cx, bottomY);
+        c.scale(scale, scale);
+        c.globalAlpha = alpha;
+
+        const goldGrad = c.createLinearGradient(0, -290, 0, 0);
+        goldGrad.addColorStop(0, "#fff2ad");
+        goldGrad.addColorStop(0.55, "#f3be36");
+        goldGrad.addColorStop(1, "#ad6b0e");
+
+        c.strokeStyle = goldGrad;
+        c.fillStyle = goldGrad;
+        c.lineCap = "round";
+        c.lineJoin = "round";
+
+        // Spire kalasha
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(0, -292);
+        c.lineTo(0, -266);
+        c.stroke();
+        c.beginPath();
+        c.ellipse(0, -260, 7, 4.5, 0, 0, Math.PI * 2);
+        c.stroke();
+
+        // Dome & stepped tiers
+        c.beginPath();
+        c.moveTo(-26, -230);
+        c.quadraticCurveTo(0, -258, 26, -230);
+        c.closePath();
+        c.stroke();
+
+        const tiers = [
+          { y: -230, w: 58, h: 22 },
+          { y: -208, w: 84, h: 26 },
+          { y: -182, w: 112, h: 30 },
+          { y: -152, w: 138, h: 36 }
+        ];
+
+        for (const t of tiers) {
+          c.lineWidth = 2.1;
+          c.strokeRect(-t.w / 2, t.y, t.w, t.h);
+          const pinnacles = Math.max(3, Math.floor(t.w / 22));
+          for (let i = 0; i < pinnacles; i++) {
+            const px = -t.w / 2 + (i / (pinnacles - 1)) * t.w;
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.moveTo(px, t.y);
+            c.lineTo(px, t.y - 10);
+            c.stroke();
+            c.beginPath();
+            c.arc(px, t.y - 12, 2.2, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+
+        // Main temple / chariot hall
+        c.lineWidth = 2.5;
+        c.strokeRect(-76, -116, 152, 82);
+        for (const px of [-54, -18, 18, 54]) {
+          c.beginPath();
+          c.moveTo(px, -116);
+          c.lineTo(px, -34);
+          c.stroke();
+        }
+        c.beginPath();
+        c.arc(0, -82, 22, Math.PI, 0);
+        c.lineTo(22, -34);
+        c.lineTo(-22, -34);
+        c.closePath();
+        c.stroke();
+
+        // Base plinth & wheels
+        c.strokeRect(-96, -34, 192, 18);
+        c.strokeRect(-112, -16, 224, 16);
+        for (const wx of [-64, 64]) {
+          c.beginPath();
+          c.arc(wx, -8, 9, 0, Math.PI * 2);
+          c.stroke();
+        }
+
+        // Flanking organic tree/foliage clusters
+        for (const side of [-1, 1]) {
+          for (let k = 0; k < 7; k++) {
+            const lx = side * (132 + (k % 3) * 15);
+            const ly = -18 - k * 12;
+            c.lineWidth = 1.5;
+            c.beginPath();
+            c.arc(lx, ly, 11 +
