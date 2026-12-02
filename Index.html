@@ -78,8 +78,6 @@ input[type=text],input[type=file],select{
   font-size:.95rem;
 }
 input[type=file]{font-size:.86rem;padding:9px}
-.photo-status{min-height:24px;margin:9px 0 12px;color:#ffe38a;font-size:.84rem;line-height:1.5}
-.primary:disabled{opacity:.55;cursor:not-allowed}
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .range-wrap{margin-top:10px}
 .range-top{display:flex;justify-content:space-between;font-size:.84rem;color:#ebd6b3;margin-bottom:4px}
@@ -165,9 +163,8 @@ footer{text-align:center;color:#b89f7c;padding:24px 8px 6px;font-size:.82rem}
 
       <label for="photo">ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ</label>
       <input id="photo" type="file" accept="image/*">
-      <p id="photoStatus" class="photo-status" role="status" aria-live="polite">ಫೋಟೋ ಆಯ್ಕೆ ಮಾಡಿದಾಗ ಅದರ ಹಿನ್ನೆಲೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.</p>
 
-      <button class="primary" id="make" disabled>ನನ್ನ ಪೋಸ್ಟರ್ ರಚಿಸಿ</button>
+      <button class="primary" id="make">ನನ್ನ ಪೋಸ್ಟರ್ ರಚಿಸಿ</button>
 
       <div class="privacy">
         <strong>ಗೌಪ್ಯತೆ:</strong> ನಿಮ್ಮ ಫೋಟೋ ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಪ್ರಕ್ರಿಯೆಯಾಗುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ ಸರ್ವರ್‌ಗೆ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.
@@ -214,8 +211,6 @@ posterQr.src = 'data:image/png;base64,UklGRtBMAABXRUJQVlA4WAoAAAAgAAAA/wUA/wUASU
 
 
 let userPhoto = null;
-let userPhotoIsCutout = false;
-let userPhotoObjectUrl = null;
 let photoMaskMode = 'blend';
 
 function loadImg(el, src) {
@@ -234,14 +229,6 @@ function drawCover(c, img, x, y, w, h, offsetX = 0, offsetY = 0, scaleMul = 1) {
   const dx = x + (w - dw) / 2 + offsetX;
   const dy = y + (h - dh) / 2 + offsetY;
   c.drawImage(img, dx, dy, dw, dh);
-}
-
-function drawContain(c, img, x, y, w, h) {
-  if (!img || !img.complete || !img.naturalWidth) return;
-  const scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-  const dw = img.naturalWidth * scale;
-  const dh = img.naturalHeight * scale;
-  c.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
 }
 
 // Draws an intricate golden line-art chariot/temple tower illustration matching the reference poster
@@ -564,23 +551,40 @@ function drawUserPortrait(c) {
     c.clip();
     drawCover(c, userPhoto, x, y, w, h, offX, offY, zoom);
   } else {
-    // AI background-removed portrait: transparent pixels reveal the festival poster.
+    // 'blend' mode: large foreground portrait on the lower-left with soft vignette edges
     const px = 20;
     const py = 540;
     const pw = 660;
     const ph = 910;
 
-    if (userPhotoIsCutout) {
-      c.shadowColor = 'rgba(0,0,0,0.42)';
-      c.shadowBlur = 24;
-      c.shadowOffsetY = 10;
-      drawContain(c, userPhoto, px, py, pw, ph);
-    } else {
-      c.beginPath();
-      c.roundRect(px, py, pw, ph, [120, 120, 10, 10]);
-      c.clip();
-      drawCover(c, userPhoto, px, py, pw, ph, offX, offY, zoom);
-    }
+    // Soft feathered clip region
+    c.beginPath();
+    c.roundRect(px, py, pw, ph, [120, 120, 10, 10]);
+    c.clip();
+
+    drawCover(c, userPhoto, px, py, pw, ph, offX, offY, zoom);
+
+    // Warm golden rim / edge blend so portrait melts naturally into the festival poster
+    const edgeGrad = c.createRadialGradient(
+      px + pw * 0.5 + offX * 0.3,
+      py + ph * 0.42 + offY * 0.3,
+      pw * 0.22,
+      px + pw * 0.5,
+      py + ph * 0.5,
+      pw * 0.62
+    );
+    edgeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+    edgeGrad.addColorStop(0.75, 'rgba(24,10,3,0.18)');
+    edgeGrad.addColorStop(1, 'rgba(18,8,2,0.88)');
+    c.fillStyle = edgeGrad;
+    c.fillRect(px, py, pw, ph);
+
+    // Bottom fade into lower ground
+    const botFade = c.createLinearGradient(0, py + ph * 0.72, 0, py + ph);
+    botFade.addColorStop(0, 'rgba(18,8,2,0)');
+    botFade.addColorStop(1, 'rgba(18,8,2,0.95)');
+    c.fillStyle = botFade;
+    c.fillRect(px, py + ph * 0.72, pw, ph * 0.28);
   }
 
   c.restore();
@@ -803,76 +807,24 @@ function draw() {
 }
 
 // UI bindings
-const photoStatus = document.getElementById('photoStatus');
-const makeButton = document.getElementById('make');
-
-photoInput.addEventListener('change', async () => {
-  const file = photoInput.files && photoInput.files[0];
-  if (!file) return;
-
-  if (!file.type.startsWith('image/')) {
+photoInput.addEventListener('change', () => {
+  const f = photoInput.files && photoInput.files[0];
+  if (!f) return;
+  if (!f.type.startsWith('image/')) {
     alert('ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಚಿತ್ರ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ.');
     return;
   }
-
-  makeButton.disabled = true;
-  photoStatus.textContent = 'AI ಹಿನ್ನೆಲೆ ತೆಗೆಯುವ ವ್ಯವಸ್ಥೆ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...';
-
-  try {
-    // Load the AI library only after a visitor selects a photo.
-    const module = await import('https://esm.sh/@imgly/background-removal@1.7.0?bundle');
-    const removeBackground = module.default;
-
-    photoStatus.textContent = 'ನಿಮ್ಮ ಫೋಟೋದ ಹಿನ್ನೆಲೆಯನ್ನು AI ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆಯುತ್ತಿದೆ...';
-
-    const transparentBlob = await removeBackground(file, {
-      output: {
-        format: 'image/png',
-        quality: 1,
-        type: 'foreground'
-      },
-      progress: (key, current, total) => {
-        if (total > 0) {
-          const percent = Math.round((current / total) * 100);
-          photoStatus.textContent = `AI ಸಂಸ್ಕರಣೆ ನಡೆಯುತ್ತಿದೆ... ${percent}%`;
-        } else {
-          photoStatus.textContent = 'AI ನಿಮ್ಮ ಫೋಟೋವನ್ನು ಸಂಸ್ಕರಿಸುತ್ತಿದೆ...';
-        }
-      }
-    });
-
-    const processedUrl = URL.createObjectURL(transparentBlob);
-    const cutoutImage = new Image();
-
-    cutoutImage.onload = () => {
-      if (userPhotoObjectUrl) URL.revokeObjectURL(userPhotoObjectUrl);
-      userPhotoObjectUrl = processedUrl;
-      userPhoto = cutoutImage;
-      userPhotoIsCutout = true;
-      draw();
-      makeButton.disabled = false;
-      photoStatus.textContent = 'ಹಿನ್ನೆಲೆ ಯಶಸ್ವಿಯಾಗಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆ! ಈಗ ನಿಮ್ಮ ಪೋಸ್ಟರ್ ರಚಿಸಬಹುದು.';
-    };
-
-    cutoutImage.onerror = () => {
-      URL.revokeObjectURL(processedUrl);
-      makeButton.disabled = true;
-      photoStatus.textContent = 'ಫೋಟೋ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.';
-    };
-
-    cutoutImage.src = processedUrl;
-  } catch (error) {
-    console.error('Background removal failed:', error);
-    makeButton.disabled = true;
-    photoStatus.textContent = 'ಹಿನ್ನೆಲೆ ತೆಗೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ, ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ.';
-  }
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = () => {
+    userPhoto = img;
+    draw();
+    URL.revokeObjectURL(url);
+  };
+  img.src = url;
 });
 
 document.getElementById('make').addEventListener('click', () => {
-  if (!userPhoto || !userPhotoIsCutout) {
-    photoStatus.textContent = 'ಮೊದಲು ನಿಮ್ಮ ಫೋಟೋ ಆಯ್ಕೆಮಾಡಿ; ಹಿನ್ನೆಲೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ತೆಗೆದುಹಾಕಲಾಗುತ್ತದೆ.';
-    return;
-  }
   draw();
   document.getElementById('download').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
